@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-27",
+  "qualification": "Local technical checks on an isolated Steam UP12 copy, no unrelated VTM plugins",
+  "binary": "ca895046254ef85c06b5d2f3e28fedd3b99b64e1342b0f6d6f84f4c8b726d220",
+  "loader": "00bf61e750243f7872ff77e8d19687b7b30a4e6554c0a1f9fe177a7908115bf8",
+  "passed": [
+    "configuration",
+    "lifecycle",
+    "native_support",
+    "stealth_wound",
+    "claws_frenzy",
+    "pool_isolation",
+    "npc_pools",
+    "melee_behavior",
+    "core",
+    "emitted_warform",
+    "emitted_feats",
+    "emitted_filter_sync",
+    "griffith",
+    "stealth",
+    "flow",
+    "claws_frenzy_models",
+    "loader_compatibility",
+    "native_runtime",
+    "fixture_priorities"
+  ],
+  "hooks": "Confirmed in process at server collector and all three client wound call sites",
+  "models": {
+    "sequences_each": 100,
+    "stock_only_names_restored_each": 9,
+    "named_calls_resolved": 15,
+    "maps_scanned": 108
+  },
+  "gameplay": {
+    "junkyard": {
+      "samples": 62,
+      "travel": 226.7771591744397,
+      "idle": [
+        1531
+      ]
+    },
+    "births": {
+      "samples": 296,
+      "sequences": [
+        "claws_crouch",
+        "stealth_success_attacker_tallvictim"
+      ],
+      "births": 32
+    },
+    "wound": {
+      "samples": 295,
+      "sequences": [
+        "claws_crouch",
+        "stealth_success_attacker_tallvictim"
+      ]
+    },
+    "beach": {
+      "samples": 286,
+      "sequences": [
+        "claws_attack_low",
+        "claws_attack_medcombo",
+        "fists_attack_shortright",
+        "fists_dodge"
+      ]
+    },
+    "reload": {
+      "samples": 386,
+      "sequences": [
+        "claws_attack_low",
+        "claws_attack_medcombo",
+        "fists_attack_shortright"
+      ]
+    }
+  },
+  "save": "Both Beachhouse fighters saved at sequence 873. Both resolved to claws_attack_low after a fresh process load.",
+  "limits": [
+    "Diagnostic birth observer capped at 32. Separate clean warehouse run without this observer.",
+    "An older external Beachhouse save failed during map restore on this installation also without PFI. It did not qualify the test.",
+    "No claim of arbitrary save compatibility, third-party hook coexistence or owner acceptance."
+  ]
+}

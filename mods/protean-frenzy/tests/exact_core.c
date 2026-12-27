@@ -10,7 +10,7 @@ static DWORD WINAPI new_profile(LPCSTR section,LPCSTR key,LPCSTR fallback,LPSTR 
 static BOOL WINAPI protect(LPVOID p,SIZE_T n,DWORD flags,PDWORD old){calls++;return calls==fail_at?FALSE:VirtualProtect(p,n,flags,old);}
 /* Independent always-on hooks are exercised by exact_configuration. */
 static HMODULE open_plugin(const char *path){
- server[0x8dac0]=0xcc;server[0x33fd45]=0xcc;
+ server[0x8dac0]=0xcc;server[0x33fd45]=0xcc;client[0x93bda]=0xcc;
  HMODULE h=LoadLibraryA(path);check(h!=NULL,"exact DLL load");imports(h,"GetModuleHandleA",modules);imports(h,"VirtualProtect",protect);imports(h,"GetPrivateProfileStringA",new_profile);imports(h,"GetModuleFileNameA",executable);calls=0;return h;
 }
 static void invoke(HMODULE h,const char *n){((void(__cdecl *)(void))GetProcAddress(h,n))();}

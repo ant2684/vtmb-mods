@@ -48,6 +48,7 @@ static unsigned transform[]={0x1f88eb,0x1f9193,0xd91d,0x351090,0x3485fd,0x1f926d
 static unsigned melee[]={0x161fc0,0x162038,0x375c80,0x8dc40,0x12503,0x376f20,0xf03d,0xc036,0x8dd30,0x32b0,0xd4e0,0x2725d0,0xd0b2,0x3e9e00,0x343020,0x33f6d0,0x329a70,0x94b70,0x12512,0xb230,0x6fbe};
 static unsigned melee_sizes[]={9,17,7,5,5,8,5,5,5,5,5,7,5,5,5,10,9,6,5,5,5};
 static unsigned stealth[]={0x329298,0x329c24};
+static unsigned wound_client[]={0x93bda,0xb0e38,0xb116f};
 static unsigned morph_camera[]={0x9c250,0xff1ce,0x4d255c,0x4d2584,0x4d1858};
 static unsigned camera_entries[]={0xfbd70,0xfbd80,0xfbd90};
 static HMODULE open(const char *path){
@@ -80,6 +81,7 @@ static void expect(unsigned mask){
  check(changed(server,0x254250)==((mask&16)!=0),"buffer flag");
  check(changed(server,0x16c5be)==((mask&128)!=0),"Griffith flag");
  check(changed(client,0x19da73)==((mask&2)!=0),"filter flag");
+ for(unsigned i=0;i<3;++i)check(changed(client,wound_client[i]),"wound attachments independent of optional positioning");
  for(unsigned i=0;i<5;++i)check(changed(client,morph_camera[i])==trans,"morph camera follows transform flag");
  check(server[0x1618e0]==0x53,"original controller body retained");
 }
@@ -92,6 +94,7 @@ int main(int argc,char **argv){
  add(server,0x254250,5);add(server,stealth[0],8);add(server,stealth[1],7);add(server,0x16c5be,6);add(client,0x19da73,5);
  add(server,0x8dac0,5);
  add(server,0x33fd45,5);
+ for(i=0;i<3;++i)add(client,wound_client[i],5);
  for(i=0;i<3;++i)*(uint8_t **)(client+morph_camera[i+2])=client+camera_entries[i];
  for(i=0;i<5;++i)add(client,morph_camera[i],i==0?6:i==1?5:4);
  /* All original hook pages are real RX pages, not a permissive RWX fixture. */
@@ -108,6 +111,8 @@ int main(int argc,char **argv){
    /* Each independently installed group must be all-original or all-new. */
    unsigned *groups[]={core,inventory,transform,melee,stealth};unsigned lengths[]={7,8,10,21,2};
    for(unsigned g=0;g<5;++g){int first=changed(server,groups[g][0]);for(i=1;i<lengths[g];++i)check(changed(server,groups[g][i])==first,"atomic group under OS failure");}
+   int wound=changed(client,wound_client[0]);
+   for(i=1;i<3;++i)check(changed(client,wound_client[i])==wound,"atomic wound group under OS failure");
    int camera=changed(client,morph_camera[0]);
    for(i=1;i<5;++i)check(changed(client,morph_camera[i])==camera,"atomic camera group under OS failure");
    reset(h);++faults;

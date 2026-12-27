@@ -42,6 +42,16 @@ int main(void){
     put(table+2*12+8,8);run(pc,0);run(shadow,1);put(table+2*12+8,7);
     *(uintptr_t *)shadow=0;run(pc,0);*(uintptr_t *)shadow=(uintptr_t)(image+0x4b2184);
     *(const char **)(shadow+0x11c)="npc_VWolfMorph";run(pc,0);*(const char **)(shadow+0x11c)="npc_VFrenzyShadow";
+    labels[0]="claws_chain_left1_attack_med";labels[1]="claws_attack_med";
+    labels[3]="claws_attack_low";labels[4]="claws_attack_jump";
+    put(pc+0x146c,0);run(pc,0);run(other,1);
+    labels[0]="claws_preblock";labels[2]="claws_block";
+    int ids[]={0,1,2,3,4},weights[]={1,1,1,0,5};
+    expected_actor=pc;
+    check(filter(pc,ids,weights,5)==5&&ids[3]==3&&!weights[3],"stock-only forwarding");
+    labels[0]="claws_guard_block_natural";labels[1]="claws_block";
+    labels[2]="claws_guard_hold_natural";labels[3]="claws_preblock";
+    run(pc,0);run(other,1);
     mode=1;run(shadow,0);mode=-1;run(shadow,0);mode=0;
     put(pc+0x146c,0);run(pc,0);put(pc+0x146c,10);run(pc,1);
     *(const char **)(other+0x11c)="npc_VHumanCombatant";run(other,1);

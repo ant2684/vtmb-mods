@@ -5,7 +5,6 @@
   "native_dependencies": "LOCAL_NATIVE_DEPENDENCIES",
   "output": "LOCAL_OUTPUT",
   "original_resource_root": "LOCAL_ORIGINAL_RESOURCE_ROOT",
-  "map_resource_root": "LOCAL_SUPPORTED_MAP_INPUTS",
   "claws_seed": "LOCAL_CLAWSTEST_SAVE",
   "claws_seed_sha256": "REPLACE_WITH_SHA256",
   "feeding_seed": "LOCAL_CLAWSTESTWAREHOUSE_SAVE",

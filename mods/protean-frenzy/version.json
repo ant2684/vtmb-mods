@@ -1,12 +1,12 @@
 {
+  "name": "Protean & Frenzy Improved",
+  "version": "1.6",
+  "plugin": "protean-frenzy-improved.vtm",
+  "plugin_sha256": "ca895046254ef85c06b5d2f3e28fedd3b99b64e1342b0f6d6f84f4c8b726d220",
+  "supported_patch": "Unofficial Patch 12.0",
   "exports": [
     "loaded_client",
     "loaded_vampire"
   ],
-  "name": "Protean & Frenzy Improved",
-  "package_layout": "Game root; 242 game files including one VTM, plus one English README",
-  "plugin": "protean-frenzy-improved.vtm",
-  "plugin_sha256": "8d9d069640e8e6c309e9b9a97852b3e8013143abadbc6305032d7cadc52f9f3b",
-  "supported_patch": "Unofficial Patch 12.0",
-  "version": "1.4"
+  "package_layout": "Game root with 13 gameplay files and one English README"
 }

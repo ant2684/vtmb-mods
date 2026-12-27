@@ -42,17 +42,41 @@ static int stock_actor(B *actor){
     if(!name||strcmp(name,"player"))return 1;
     return owned_frenzy(actor);
 }
+/* Nine stock-only names remain public for map scripts. Require evidence
+   of both pools before interpreting them as stock. A vanilla or third-party
+   model with only original names keeps its collector result unchanged. */
+static int public_stock(const char *name){
+    static const char *const names[]={
+        "claws_block","claws_preblock","claws_attack_med","claws_attack_far",
+        "claws_attack_med_right","claws_attack_far_left","claws_attack_low",
+        "claws_attack_jump","claws_attack_lowcombo"
+    };
+    if(!name||strncmp(name,"claws_",6))return 0;
+    for(unsigned i=0;i<sizeof(names)/sizeof(*names);++i)
+        if(!strcmp(name,names[i]))return 1;
+    return 0;
+}
 static int filter(B *actor,int *ids,int *weights,int count){
-    int j,n=0,has_stock=0,use_stock;
+    int j,n=0,prefixed=0,custom=0,stock=0,use_stock;
     if(count<=0||count>2048||!ids||!weights)return count;
-    for(j=0;j<count;++j)if(stock_label(label(actor,ids[j]))){has_stock=1;break;}
-    /* Old/other models and activities retain their exact native answer. */
-    if(!has_stock)return count;
-    use_stock=stock_actor(actor);
-    for(j=0;j<count;++j)if(stock_label(label(actor,ids[j]))==use_stock){
-        ids[n]=ids[j];weights[n]=weights[j];++n;
+    for(j=0;j<count;++j){
+        const char *name=label(actor,ids[j]);
+        if(stock_label(name)){prefixed=1;break;}
+        if(!name)continue;
+        if(!strncmp(name,"claws_chain_",12)||!strncmp(name,"claws_diagonal_",15)||
+           !strcmp(name,"claws_guard_block_natural")||!strcmp(name,"claws_guard_hold_natural"))
+            custom=1;
+        else if(public_stock(name))stock=1;
+        if(custom&&stock)break;
     }
-    /* Preserve weight0 entries: native AI suitability can use stock low attacks. */
+    if(!prefixed&&!(stock&&custom))return count;
+    use_stock=stock_actor(actor);
+    for(j=0;j<count;++j){
+        const char *name=label(actor,ids[j]);
+        if((stock_label(name)||public_stock(name))==use_stock){
+            ids[n]=ids[j];weights[n]=weights[j];++n;
+        }
+    }
     return n;
 }
 static int FC collect(B *actor,void *unused,int activity,int *ids,int *weights,void *stat){

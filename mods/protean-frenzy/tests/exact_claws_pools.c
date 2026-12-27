@@ -38,10 +38,10 @@ static void run(uint8_t *actor,int want_stock){
     int zeros=0;
     for(int j=0;j<n;++j){
         uint8_t *q=descriptor(actor,ids[j]);const char *name=(const char*)(q+readi(q,0));
-        int stock=!strncmp(name,"pfi_frenzy_",11);
+        int stock=ids[j]>=58; /* Both 1.5 models retain the original 58+42 order. */
         check(stock==want_stock,"no stock/custom leakage in exact DLL");
         check(weights[j]==readi(q,16),"native weights preserved");
-        if(!strcmp(name,"pfi_frenzy_claws_attack_low")){check(weights[j]==0,"stock low weight0");++zeros;}
+        if(!strcmp(name,"claws_attack_low")){check(weights[j]==0,"stock low weight0");++zeros;}
     }
     check(!want_stock||zeros==1,"complete stock pool retains zero-weight low attack");
 }

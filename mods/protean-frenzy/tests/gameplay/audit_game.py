@@ -129,7 +129,7 @@ def audit(mode,log,rows):
   for stage in [stage]:
    d=details['MAP_FRENZY_'+str(stage)];assert d['frenzy']>0 and len(d['shadow_actors'])==1
    assert d['shadow_actors'][0]['handle']==d['controller']
-  if stage==0:return ['Delivered Library BSP freshly loaded; native events_world nofrenzy=0 and one owned FrenzyShadow; no permission setter']
+  if stage==0:return ['Existing UP Library BSP freshly loaded; native events_world nofrenzy=0 and one owned FrenzyShadow; no permission setter']
   contact=[x for x in events if x[0]=='MAP_CONTACT']
   assert len(contact)==75 and all(x[5] for x in contact)
   # Native Werewolf damage may kill the unarmoured fresh player. Survival is
@@ -146,7 +146,7 @@ def audit(mode,log,rows):
   assert min(distances)<150,distances
   assert min(x[2] for x in contact)<contact[0][2],'Native werewolf contact caused no damage'
   assert not details['MAP_END']['shadow_actors'] and not details['MAP_END']['frenzy']
-  return ['Delivered Griffith BSP freshly loaded with native nofrenzy=0; one owned Shadow; no runtime permission setter', 'Live native Werewolf contact/damage, original body never used as ground, no height failure; Shadow cleanup after native death or Frenzy end. Survival/damage balance and random-trigger probability are outside scope.']
+  return ['Existing UP Griffith BSP freshly loaded with native nofrenzy=0; one owned Shadow; no runtime permission setter', 'Live native Werewolf contact/damage, original body never used as ground, no height failure; Shadow cleanup after native death or Frenzy end. Survival/damage balance and random-trigger probability are outside scope.']
  if mode=='latest-midload':
   details={ast.literal_eval(line)[1]:ast.literal_eval(line)[2] for line in log.splitlines() if line.startswith("('NATIVE',")}
   for j in [0,1]:assert details['MID_BEFORE_LOAD_'+str(j)]['state']==30,details

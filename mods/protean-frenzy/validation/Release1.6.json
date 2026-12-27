@@ -1,0 +1,44 @@
+{
+  "version": "1.6",
+  "tag": "protean-frenzy-v1.6",
+  "title": "Protean & Frenzy Improved 1.6",
+  "plugin_sha256": "ca895046254ef85c06b5d2f3e28fedd3b99b64e1342b0f6d6f84f4c8b726d220",
+  "assets": {
+    "game": {
+      "filename": "VTMB.Protean.and.Frenzy.Improved.1.6.zip",
+      "sha256": "62c84d15a9f6e709d223b8eeaa1d640aa0288aa0f3f05432d531296f561ae35d",
+      "size": 2939757
+    },
+    "source": {
+      "filename": "Protean.and.Frenzy.Improved.1.6.Source.zip",
+      "sha256": "470aa29ef5efe3d77edb666c708be7b186030760ce3183cd2a2dea23766adc9c",
+      "size": 314043
+    }
+  },
+  "automatic_checks": [
+    "configuration",
+    "lifecycle",
+    "native_support",
+    "stealth_wound",
+    "claws_frenzy",
+    "pool_isolation",
+    "npc_pools",
+    "melee_behavior",
+    "core",
+    "emitted_warform",
+    "emitted_feats",
+    "emitted_filter_sync",
+    "griffith",
+    "stealth",
+    "flow",
+    "claws_frenzy_models",
+    "loader_compatibility",
+    "native_runtime",
+    "fixture_priorities"
+  ],
+  "gameplay": [
+    "First Junkyard car kick",
+    "Beach House TV fighters and save reload",
+    "Paired Claws sneak attack and wound effects"
+  ]
+}

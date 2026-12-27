@@ -10,10 +10,7 @@ static void (*original_precache)(void);
 static void __cdecl precache_finisher(void)
 {
     static const char *const names[] = {
-        "pfi_wound_blood_mm", "pfi_wound_blood_mf",
-        "pfi_wound_blood_fm", "pfi_wound_blood_ff", "pfi_claws_stock",
-        "pfi_wound_jet_mm", "pfi_wound_jet_mf",
-        "pfi_wound_jet_fm", "pfi_wound_jet_ff",
+        "pfi_wound_blood", "pfi_claws_stock",
         "pfi_stealth_mm", "pfi_stealth_mf", "pfi_stealth_fm", "pfi_stealth_ff"
     };
     void *engine_server = *(void **)(server + 0x70b22c);

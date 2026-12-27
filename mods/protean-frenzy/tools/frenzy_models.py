@@ -5,7 +5,7 @@ from mdl import i, put, cs, seqs, anims, bones, samples, encode_stream
 
 PREFIX='pfi_frenzy_'
 
-def merge(player, stock):
+def merge(player, stock, public=(), overrides=None):
     pb,sb=bones(player),bones(stock)
     assert len(pb)==len(sb)==55
     for a,b in zip(pb,sb):
@@ -45,11 +45,17 @@ def merge(player, stock):
     table=p.alloc(bytes(764*len(seqrows)));put(o,272,len(seqrows));put(o,276,table)
     for index,(d,prefix,name,q) in enumerate(seqrows):
         z=table+764*index;o[z:z+764]=d[q:q+764]
-        put(o,z,p.string(prefix+name,z)-z);p.st(z,4,q,d)
+        put(o,z,p.string(name if name in public else prefix+name,z)-z);p.st(z,4,q,d)
         names=list(anims(d))
         for j,v in enumerate(cells(d,q)):
             struct.pack_into('<h',o,z+56+2*j,rawids[prefix+names[v]] if v>=0 else v)
         for countfield,field,size in [(20,24,76),(700,704,24)]:
+            if countfield==20 and overrides and prefix+name in overrides:
+                events=overrides[prefix+name]
+                assert len(events)%size==0
+                put(o,z+countfield,len(events)//size)
+                put(o,z+field,p.alloc(events)-z)
+                continue
             count=i(d,q+countfield);old=q+i(d,q+field)
             put(o,z+field,p.alloc(d[old:old+count*size])-z if count else 0)
         count=i(d,q+708);old=q+i(d,q+712)
@@ -71,7 +77,7 @@ def merge(player, stock):
             value=text(d,q,k)
             if prefix and k in [744,748] and value:
                 assert value in seqs(d),(name,value)
-                value=prefix+value
+                if value not in public:value=prefix+value
             put(o,z+k,p.string(value,z)-z if value else -1)
         if i(d,q+652):put(o,z+652,seqids[prefix+list(seqs(d))[i(d,q+652)]])
     put(o,140,len(o))

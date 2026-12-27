@@ -27,6 +27,7 @@ void pfi_core_client(void);
 void pfi_flow_server(void);
 void pfi_stealth_server(void);
 void pfi_stealth_precache_server(void);
+void pfi_stealth_wound_client(void);
 void pfi_melee_server(void);
 void pfi_claws_frenzy_server(void);
 void pfi_griffith_server(void);

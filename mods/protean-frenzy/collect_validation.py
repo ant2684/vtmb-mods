@@ -57,25 +57,25 @@ assert counterexample['plugin_sha256']=='478bf4cb5e763e7b13553570a22bee429677837
 native=[]
 for file in sorted((out/'checks').glob('*/result.json')):
     r=json.loads(file.read_text())
-    expected={'npc_pools','pool_isolation','fixture_priorities','configuration','lifecycle','melee_behavior','core','emitted_warform','emitted_feats','emitted_filter_sync','griffith','stealth','flow','native_support','loader_compatibility','native_runtime','claws_frenzy','claws_frenzy_models'}
+    expected={'npc_pools','pool_isolation','fixture_priorities','configuration','stealth_wound','lifecycle','melee_behavior','core','emitted_warform','emitted_feats','emitted_filter_sync','griffith','stealth','flow','native_support','loader_compatibility','native_runtime','claws_frenzy','claws_frenzy_models'}
     if r.get('passed') and r['plugin_sha256']==identity and {c['name'] for c in r['checks']}==expected:native.append((file,r))
 assert native,'No complete exact-candidate native/resource receipt'
 guards=json.loads((out/'lifecycle-guards.json').read_text())
 assert guards['passed'] and guards['plugin_sha256']==identity
 assert guards['hook_conflicts']==18 and guards['dependency_conflicts']==35
-for name in ['resources.json','maps.json']:assert (out/name).exists()
+assert (out/'resources.json').exists()
 resources={}
 for component in (out/'Components').iterdir():
     if component.is_dir():
         for p in component.rglob('*'):
             if p.is_file():resources[component.name+'/'+p.relative_to(component).as_posix()]=sha(p)
-assert len(resources)==6
+assert len(resources)==11 and not any('/maps/' in n.lower() or n.lower().endswith('.bsp') for n in resources)
 accepted=dict(passed=True,created=datetime.datetime.now(datetime.timezone.utc).isoformat(),plugin_sha256=identity,
     ini_sha256=sha(plugin.with_suffix('.ini')),resources=resources,required_gameplay=REQUIRED,
     native_receipt=native[-1][0].parent.name,lifecycle_guards=guards,scenarios=[scenarios[m] for m in REQUIRED],original_defect_control=counterexample,
     limits=['Supported local native setup only','Owner artistic/play acceptance is separate','No full clan/armor/mod matrix or exact Frenzy cadence equivalence','Map console-trigger qualification does not certify random natural-trigger probability'])
 validation.mkdir(exist_ok=True)
-for name,data in [('Accepted.json',accepted),('Native.json',native[-1][1]),('LifecycleGuards.json',guards),('Counterexample.json',counterexample),('FirstFailures.json',dict(candidate=identity,failures=failures)),('Resources.json',json.loads((out/'resources.json').read_text())),('Maps.json',json.loads((out/'maps.json').read_text()))]:
+for name,data in [('Accepted.json',accepted),('Native.json',native[-1][1]),('LifecycleGuards.json',guards),('Counterexample.json',counterexample),('FirstFailures.json',dict(candidate=identity,failures=failures)),('Resources.json',json.loads((out/'resources.json').read_text()))]:
     (validation/name).write_text(json.dumps(data,indent=2)+'\n')
 (out/'accepted.json').write_text(json.dumps(accepted,indent=2)+'\n')
 print('SEALED',identity,'native build now refuses this output directory',flush=True)

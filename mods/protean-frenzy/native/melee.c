@@ -437,17 +437,6 @@ static unsigned char FC check_frenzy(void *self, void *unused)
             
         }
     }
-    if (result && shadow_handle != -1) {
-        void *controller = resolve_handle(shadow_handle);
-        unsigned int field;
-        if (controller) {
-            
-            for (field = 0x98; field <= 0x9c; field += 4) {
-                void *actor = *(void **)((uint8_t *)controller + field);
-                
-            }
-        }
-    }
     if (!result && shadow_handle != -1 && player_handle == handle_of(self) &&
         *(int *)((uint8_t *)self + 0x146c) <= 0)
         clear_active("creation failed");

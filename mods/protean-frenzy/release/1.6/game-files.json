@@ -1,0 +1,15 @@
+{
+  "Bin/loader/protean-frenzy-improved.ini": "04494b83c61bd6bd59eb0a492e67e2c7d7ce80b1826bcbf90c0666b719031e82",
+  "Bin/loader/protean-frenzy-improved.vtm": "ca895046254ef85c06b5d2f3e28fedd3b99b64e1342b0f6d6f84f4c8b726d220",
+  "Unofficial_Patch/models/character/shared/female/claws.mdl": "9ff2b60078c2a72dc17c9e35f372707f965a0fba124cf5b53c2eea377412696d",
+  "Unofficial_Patch/models/character/shared/male/claws.mdl": "5fa4ec08490fdf73c1ace01eee3d886bbe1cf3beecaf1d0a837dfcfbc119079e",
+  "Unofficial_Patch/particles/pfi_claws_stock.txt": "bad6314bb04455e110d04ddaaaa11ca2be9b0176ed160043a2a2eeadc0805779",
+  "Unofficial_Patch/particles/pfi_stealth_ff.txt": "462549b03c4e03505d2302e1dc0cc0b8d4b97e873d38491bc6278379877cf596",
+  "Unofficial_Patch/particles/pfi_stealth_fm.txt": "462549b03c4e03505d2302e1dc0cc0b8d4b97e873d38491bc6278379877cf596",
+  "Unofficial_Patch/particles/pfi_stealth_mf.txt": "462549b03c4e03505d2302e1dc0cc0b8d4b97e873d38491bc6278379877cf596",
+  "Unofficial_Patch/particles/pfi_stealth_mm.txt": "462549b03c4e03505d2302e1dc0cc0b8d4b97e873d38491bc6278379877cf596",
+  "Unofficial_Patch/particles/pfi_wound_blood.txt": "8196b93ddfd69e671297073b66c579547c730c9261134688f7ce76ef35d9b7a5",
+  "Unofficial_Patch/sound/Weapons/Melee/Claws/pfi_claws_in.wav": "c79d6f6233602a7e7db570cf6f08e8454819989c1ff7a85fd601e962d50b4709",
+  "Unofficial_Patch/sound/Weapons/Melee/Claws/pfi_claws_out.wav": "7c8813970de1834e124785e497d8dc1ffd7aeebd7c22854a183fec26ac5e14c0",
+  "Unofficial_Patch/vdata/items/item_w_claws.txt": "8e2f8a295cb66509167070d8f6633f7d3af55626357f28d5202abfc90b0e5c07"
+}

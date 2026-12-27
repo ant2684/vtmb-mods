@@ -15,11 +15,14 @@ if args.phase in ['static','all']:
     sys.path[:0]=[cfg['native_dependencies'],str(HERE/'_support')]
     from clean_payload import verify_clean
     verify_clean(plugin,['loaded_vampire','loaded_client'])
-    for report_name in ['resources.json','maps.json']:
-        report=json.loads((out/report_name).read_text())
-        for relative,row in report.items():
-            if report_name=='maps.json':relative='Unofficial_Patch/maps/'+relative
-            assert sha(out/'Components'/row['component']/relative)==row['sha256'],relative
+    report=json.loads((out/'resources.json').read_text())
+    for relative,row in report.items():
+        assert sha(out/'Components'/row['component']/relative)==row['sha256'],relative
+    pins=json.loads((HERE/'release/1.6/game-files.json').read_text())
+    components=[(p.relative_to(root).as_posix(),sha(p)) for root in (out/'Components').iterdir()
+                for p in root.rglob('*') if p.is_file()]
+    expected={n:h for n,h in pins.items() if n.startswith('Unofficial_Patch/')}
+    assert len(components)==len(expected) and dict(components)==expected, 'Unexpected or stale component'
     print('Static payload/resource identities PASS',flush=True)
 if args.phase in ['native','all']:run('run_tests.py','--suite','all')
 if args.phase in ['game','all']:

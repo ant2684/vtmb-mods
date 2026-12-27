@@ -48,6 +48,7 @@ __declspec(dllexport) void loaded_vampire(void){
 }
 __declspec(dllexport) void loaded_client(void){
  static int attempted;if(attempted)return;attempted=1;pfi_configure();
+ pfi_stealth_wound_client();
  if(pfi_options[PFI_FILTER])pfi_core_client();
  if(pfi_options[PFI_TRANSFORM])pfi_morph_camera_client();
 }

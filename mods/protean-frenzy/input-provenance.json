@@ -1,0 +1,36 @@
+{
+  "base_commit": "db140c2",
+  "inputs": {
+    "core": {
+      "source": "mods/protean/plugin/protean_improved.c",
+      "sha256": "12fc39cabde5dd1339a22e5672fda52adce5d432659250090ded376e3fb94b5f"
+    },
+    "lifecycle": {
+      "source": "mods/protean/lifecycle/protean_lifecycle.c",
+      "sha256": "131ec44d744e2557434a6489c40595e36fc5ee40c1d478b9fa279d00086a67a0"
+    },
+    "flow": {
+      "source": "experiments/claws-compact/Source/plugin/claws_flow.c",
+      "sha256": "30c9e088a7a1d0c43e6552931a0b0104d6038402ce3605cb827b6a637caef71b"
+    },
+    "stealth": {
+      "source": "mods/protean/stealth-position/claws_stealth_position.c",
+      "sha256": "81e14f7a315c5d9dd8ce25b44e9a16a9c8d6e7ad00ba68654c22a4ff662e2cc6"
+    },
+    "griffith": {
+      "source": "mods/frenzy/plugin/griffith_frenzy_werewolf_fix.c",
+      "sha256": "be14a2b7f3529f14c5a08706907af86664a4072ea79d4fcbe242cd6bd22ab6b1"
+    },
+    "melee": {
+      "source": "experiments/melee-frenzy/Source/build/clean/frenzy_melee_katana.c",
+      "sha256": "26c78d158ca31130c34e1a7e329a005af11f3314f52c3cd01ec121f4d9512d6a"
+    }
+  },
+  "status": "Original-source lineage only. Current delivery identities and technical verification are recorded in validation; owner acceptance and public publication are separate.",
+  "native_runtime_migration": {
+    "preceding_unified_plugin_sha256": "478bf4cb5e763e7b13553570a22bee429677837b0fd12c5d1fa36604c9673ee9",
+    "stock_up12_vamputil_sha256": "6a98c7da7b2e3aba816091f363763109fb6420ae9d2ef3fd82767162439dbd3a",
+    "native_frenzy_seed_sha256": "55eed51e6d51193cd99a3c0d22f189b1bee2da3f6f95e32980295ba9668d4d07",
+    "scope": "Original module source continued locally; production Python support removed. External native/game/save inputs are not distributed."
+  }
+}

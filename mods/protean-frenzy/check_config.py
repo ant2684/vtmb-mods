@@ -20,8 +20,11 @@ if args.installed:
     for name in OLD:
         if (game/'Bin/loader'/name).exists():errors.append('Remove replaced module from active loader: '+name)
     if options['ClawsComboBuffer']:
-        for sex,digest in [('male','93c55229b2bb9b687f7fe0d6c0e1b511de4c250680190a25118ca7e23d06a0f8'),('female','b51f1d20916f393911426bae69b65f8b2efee45520987ce2bdfad254cacdaf86')]:
-            model=game/('Unofficial_Patch/models/character/shared/'+sex+'/claws.mdl')
+        pins=json.loads((HERE/'release/1.6/game-files.json').read_text())
+        for sex in ['male','female']:
+            rel='Unofficial_Patch/models/character/shared/'+sex+'/claws.mdl'
+            digest=pins[rel]
+            model=game/rel
             if not model.exists() or hashlib.sha256(model.read_bytes()).hexdigest()!=digest:errors.append('Install matching ClawsModels: '+sex)
 for rel,digest in [('Vampire/dlls/vampire.dll','c546f4de2003624d72f54d03805e0dbe1d8157231adcc62368ff53fe6e48a76f'),('Vampire/cl_dlls/client.dll','e88beae0dd03af06493c71c5e8d87a6993b54e590cb6ad37cd3513c588582870')]:
     file=game/rel

@@ -48,11 +48,6 @@ class Transaction(gr.Transaction):
         for sex in ['male','female']:
             rel='Unofficial_Patch/models/character/shared/'+sex+'/claws.mdl';p=GAME/rel;self.single.append(rel);dst=self.session/'backup'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dst)
             self.records[rel]=dict(sha256=sha(p),mtime_ns=p.stat().st_mtime_ns)
-        for name in ['la_library_1.bsp','sp_observatory_2.bsp']:
-            rel='Unofficial_Patch/maps/'+name;p=GAME/rel;self.single.append(rel)
-            if p.exists():
-                dst=self.session/'backup'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dst)
-                self.records[rel]=dict(sha256=sha(p),mtime_ns=p.stat().st_mtime_ns)
         for root in ['Unofficial_Patch/screenshots','Vampire/screenshots','screenshots']:
             for j in range(4):
                 rel=root+'/protean_lifecycle_owned_'+str(j)+'.jpg';p=GAME/rel;self.single.append(rel)

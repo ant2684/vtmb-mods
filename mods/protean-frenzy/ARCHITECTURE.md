@@ -5,11 +5,15 @@ enables eight scoped implementations; Inventory readiness controls only its
 dependent transform and custom melee features. Matching model-pool isolation
 has its own signature/ownership guards and does not depend on those options.
 
-The collector calls the native implementation once, retains original order and
-weights (including zero). Only the confirmed local player outside owned Frenzy
-receives custom combos. Other actors receive stock-prefixed records; player
-Frenzy retains the counter/controller/serial/class checks. Other models without
-the prefix forward unchanged. Models preserve authored ordinary combos and append the stock pool.
+The collector preserves the original order and weights of retained animations.
+The local player uses custom combos in normal combat. NPCs and the player
+during Frenzy use stock moves. The shared models retain nine original names
+in their existing slots so scripted scenes can address them directly.
+The collector passes unrelated activity lists through unchanged.
+
+The client positions the blood effect using the victim's animated Spine2
+bone. The two shared models dispatch the effect for each animation pair.
+The game supplies the maps and NPC models.
 
 Native event/task ownership replaces the old mod Python support. Effects and
 inventory remain bound to validated actors/serials; stale queued exits cannot

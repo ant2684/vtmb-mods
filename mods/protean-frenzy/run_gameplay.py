@@ -71,10 +71,7 @@ if any(mode in map_modes for mode in args.modes):
     for mode in args.modes:
         subprocess.run([cfg['zig'],'cc','-target','x86-windows-gnu','-shared','-O2','-g0','-s',
             '-DPFI_TARGET_MAP="'+map_modes[mode]+'"',str(HERE/'tests/gameplay/clean_bootstrap.c'),'-o',str(live/(mode+'-bootstrap.vtm'))],check=True,env=env)
-    for component in ['FrenzyLibrary','FrenzyGriffith']:
-        shutil.copytree(out/'Components'/component,payload,dirs_exist_ok=True)
-else:
-    shutil.rmtree(payload/'Unofficial_Patch/maps',ignore_errors=True)
+assert not (payload/'Unofficial_Patch/maps').exists(), 'Refusing a test payload with map overrides'
 expected={p.relative_to(payload).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in payload.rglob('*') if p.is_file()}
 for mode in args.modes:
     before=set((live/'sessions').glob('*'))

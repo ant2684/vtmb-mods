@@ -6,7 +6,7 @@ ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=HERE/'
 cfg=json.loads(args.config.read_text());game=Path(cfg['game']);out=Path(cfg['output'])
 sys.path[:0]=[str(HERE/'tools'),str(HERE/'_support'),cfg['native_dependencies']]
 from compact_models import pack,verify,BASES
-from frenzy_models import merge,verify_pools
+from current_models import build,verify_current
 from mdl import seqs,anims
 def sha(d):return hashlib.sha256(d).hexdigest()
 report={}
@@ -35,12 +35,8 @@ def baseline(rel,digest):
 rel='Unofficial_Patch/vdata/items/item_w_claws.txt'
 before=baseline(rel,'d0e322de5b9c70a6cadcc68def0bda31d600cbb8aa74cd575e40e9b28303a58d')
 anchor=b'\t\t"pickup"';assert before.count(anchor)==1
-insert=b'''\t\t"stealth_kill_success"\r\n\t\t{\r\n\t\t\t"sound1"\t"Weapons/Melee/Katana/Stealth_Sword.wav"\r\n\t\t}\r\n\t\t"stealth_kill_failure"\r\n\t\t{\r\n\t\t\t"sound1"\t"Weapons/Melee/Fists/Stealth_Kill_Failure.wav"\r\n\t\t}\r\n'''
+insert=b'''\t\t"stealth_kill_failure"\r\n\t\t{\r\n\t\t\t"sound1"\t"Weapons/Melee/Fists/Stealth_Kill_Failure.wav"\r\n\t\t}\r\n'''
 emit('StealthSound',rel,before,before.replace(anchor,insert+anchor))
-rel='Unofficial_Patch/particles/stealth_claws_emitter.txt'
-before=baseline(rel,'bad6314bb04455e110d04ddaaaa11ca2be9b0176ed160043a2a2eeadc0805779')
-after=packed('particles/stealth_katana_emitter.txt');assert b'loop\t"0"' in after and after.count(b'stealth_katana_fx1')==2
-emit('StealthBlood',rel,before,after)
 
 for sex,digest in BASES.items():
     rel=f'Unofficial_Patch/models/character/shared/{sex}/claws.mdl'
@@ -54,7 +50,7 @@ for sex,digest in BASES.items():
     assert len(seqs(after))==len(seqs(before))-1
     stock=packed(f'models/character/shared/{sex}/claws.mdl')
     assert sha(stock)=={'male':'c7b515d36d2b5dab50bd2eea178e2e455a589ef35359b565cfcf9e95e726fac8','female':'31e39caabb6ef2528d3cdab41a9bffb16c3d127fbfb5ce9bdc430c0290c0055c'}[sex]
-    player=after;after=merge(player,stock);detail['frenzy_pools']=verify_pools(player,stock,after)
+    player=after;after=build(player,stock,sex);detail['frenzy_pools']=verify_current(player,stock,sex,after)
     emit('ClawsModels',rel,before,after);report[rel]['model_audit']=detail
 
 (out/'resources.json').write_text(json.dumps(report,indent=2)+'\n')
